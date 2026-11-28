@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.render/
+.DS_Store
+__pycache__/
+/loml 1.png
+/reverb-logo.png
