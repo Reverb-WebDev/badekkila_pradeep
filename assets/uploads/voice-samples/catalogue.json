@@ -1,0 +1,124 @@
+{
+  "english/abaran-foundation-kamal-mahal.mp3": {
+    "title": "Abaran Foundation — Kamal Mahal",
+    "description": "English narration for Abaran Foundation’s Kamal Mahal project."
+  },
+  "english/kasargod-temple.mp3": {
+    "title": "Kasargod Temple",
+    "description": "English narration for a film about a temple in Kasargod."
+  },
+  "english/rohan-corp-labour-day.mp3": {
+    "title": "Rohan Corp — Labour Day",
+    "description": "English voice-over for Rohan Corp’s Labour Day video."
+  },
+  "english/s-m-krishna.mp3": {
+    "title": "S. M. Krishna",
+    "description": "English narration about S. M. Krishna."
+  },
+  "english/b-smile.mp3": {
+    "title": "B-Smile",
+    "description": "English voice-over for a B-Smile video about urban infrastructure and everyday city life."
+  },
+  "kannada/arjun-janya.mp3": {
+    "title": "Arjun Janya",
+    "description": "Kannada voice-over from a recording about Arjun Janya."
+  },
+  "kannada/balaji-chandan.mp3": {
+    "title": "Balaji Chandan",
+    "description": "Kannada voice-over for Balaji Chandan."
+  },
+  "kannada/dr-fixit-instant-leak-plug.mp3": {
+    "title": "Dr. Fixit Instant Leak Plug",
+    "description": "Kannada product narration for Dr. Fixit Instant Leak Plug."
+  },
+  "kannada/gst.mp3": {
+    "title": "GST",
+    "description": "Kannada voice-over for a Goods and Services Tax explainer."
+  },
+  "kannada/kasargod-temple.mp3": {
+    "title": "Kasargod Temple",
+    "description": "Kannada narration for a film about a temple in Kasargod."
+  },
+  "kannada/neernalli.mp3": {
+    "title": "Neernalli",
+    "description": "Kannada narration recorded for Neernalli."
+  },
+  "kannada/rashtrotthana-gadag.mp3": {
+    "title": "Rashtrotthana Gadag",
+    "description": "Kannada voice-over for a Rashtrotthana project in Gadag."
+  },
+  "kannada/sdm-ad.mp3": {
+    "title": "SDM Advertisement",
+    "description": "Kannada commercial voice-over for SDM.",
+    "use": "Ads"
+  },
+  "kannada/ugram-vt.mp3": {
+    "title": "Ugram VT",
+    "description": "Kannada voice-over from the Ugram VT video."
+  },
+  "kannada/waste-management-mandya.mp3": {
+    "title": "Waste Management in Mandya",
+    "description": "Kannada narration about waste management in Mandya."
+  },
+  "telugu/dr-fixit-instant-leak-plug.mp3": {
+    "title": "Dr. Fixit Instant Leak Plug",
+    "description": "Telugu product narration for Dr. Fixit Instant Leak Plug."
+  },
+  "telugu/emirates.mp3": {
+    "title": "Emirates",
+    "description": "Telugu voice-over recorded for Emirates."
+  },
+  "telugu/orsl.mp3": {
+    "title": "ORSL",
+    "description": "Telugu voice-over recorded for ORSL."
+  },
+  "tulu/kasargod-temple.mp3": {
+    "title": "Kasargod Temple",
+    "description": "Tulu narration for a film about a temple in Kasargod."
+  },
+  "english/flowedge.mp3": {
+    "title": "Flowedge",
+    "description": "English voice-over sample for Flowedge."
+  },
+  "english/groexel.mp3": {
+    "title": "Groexel",
+    "description": "English voice-over sample for Groexel."
+  },
+  "english/toyota-urban-cruiser-hyryder.mp3": {
+    "title": "Toyota Urban Cruiser Hyryder",
+    "description": "English automotive voice-over sample for Toyota’s Urban Cruiser Hyryder."
+  },
+  "english/e-learning.mp3": {
+    "title": "E-learning Narration",
+    "description": "An English narration sample for an e-learning module."
+  },
+  "english/neelkanth-everydayers.mp3": {
+    "title": "Neelkanth — Everydayers",
+    "description": "English commercial voice-over for Neelkanth’s Everydayers ad.",
+    "use": "Ads"
+  },
+  "kannada/kannada-voice-sample-2.mp3": {
+    "title": "Kannada Voice Sample",
+    "description": "A short sample of Pradeep’s Kannada voice-over delivery."
+  },
+  "kannada/jivagro.mp3": {
+    "title": "Jivagro",
+    "description": "Kannada audio from a Jivagro brand song."
+  },
+  "english/edesia-by-heera.mp3": {
+    "title": "Edesia by Heera",
+    "description": "English narration for an Edesia by Heera film about catering and events."
+  },
+  "other/wipro-hygienix.mp3": {
+    "title": "Wipro Hygienix",
+    "description": "Commercial voice-over sample for Wipro Hygienix hand sanitizer.",
+    "language": null,
+    "use": "Ads"
+  },
+  "other/land-trades-property-show.mp3": {
+    "title": "Land Trades Property Show",
+    "description": "Audio from a commercial for the 2021 Land Trades Property Show in Mangaluru.",
+    "language": null,
+    "use": "Ads"
+  }
+}

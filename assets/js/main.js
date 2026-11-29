@@ -49,23 +49,66 @@ syncMenu();
 const mini = document.querySelector('.mini');
 const player = mini.querySelector('audio');
 const title = mini.querySelector('.mini-title');
+const miniToggle = mini.querySelector('.mini-toggle');
+const miniDownload = mini.querySelector('.mini-download');
+const sampleButtons = document.querySelectorAll('.home-voice-play');
 let trigger;
+
+function syncSampleButtons(source, playing) {
+  for (const button of sampleButtons) {
+    if (button.dataset.play !== source) continue;
+    button.toggleAttribute('data-playing', playing);
+    button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${button.dataset.title}`);
+  }
+}
+
+function syncPlayback(playing) {
+  syncSampleButtons(trigger?.dataset.play, playing);
+  miniToggle.textContent = playing ? 'Pause' : 'Play';
+}
+
+player.addEventListener('playing', () => syncPlayback(true));
+for (const event of ['pause', 'ended', 'emptied', 'error']) {
+  player.addEventListener(event, () => syncPlayback(false));
+}
+
+function playSample() {
+  const selected = trigger;
+  title.textContent = selected.dataset.title;
+  player.play().catch(error => {
+    if (error.name !== 'AbortError' && trigger?.dataset.play === selected.dataset.play && !mini.hidden) {
+      title.textContent = selected.dataset.title + ' — playback unavailable';
+      syncPlayback(false);
+    }
+  });
+}
+
+miniToggle.addEventListener('click', () => {
+  if (player.paused) playSample();
+  else player.pause();
+});
 
 document.addEventListener('click', event => {
   const link = event.target.closest('[data-play]');
   if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
   event.preventDefault();
-  if (trigger !== link || mini.hidden) {
+  if (trigger?.dataset.play !== link.dataset.play || mini.hidden) {
+    syncSampleButtons(trigger?.dataset.play, false);
     trigger = link;
     player.src = link.dataset.play;
-    title.textContent = link.dataset.title;
+    miniDownload.href = link.dataset.play;
+    miniDownload.setAttribute('aria-label', `Download MP3: ${link.dataset.title}`);
+    syncPlayback(false);
     mini.hidden = false;
     document.body.classList.add('playing-demo');
-  } else if (!player.paused) {
-    player.pause();
-    return;
+  } else {
+    trigger = link;
+    if (!player.paused) {
+      player.pause();
+      return;
+    }
   }
-  player.play().catch(() => { title.textContent = link.dataset.title + ' — playback unavailable'; });
+  playSample();
 });
 
 mini.querySelector('.mini-close').addEventListener('click', () => {
@@ -77,10 +120,12 @@ mini.querySelector('.mini-close').addEventListener('click', () => {
   trigger?.focus();
 });
 
+const tv9Promo = document.querySelector('#voice-credits-tv9-kannada video');
 document.addEventListener('play', event => {
-  if (!(event.target instanceof HTMLAudioElement)) return;
-  document.querySelectorAll('audio').forEach(audio => {
-    if (audio !== event.target) audio.pause();
+  if (!(event.target instanceof HTMLAudioElement) && event.target !== tv9Promo) return;
+  if (tv9Promo && event.target !== tv9Promo) tv9Promo.pause();
+  document.querySelectorAll('audio').forEach(media => {
+    if (media !== event.target) media.pause();
   });
 }, true);
 
@@ -98,7 +143,10 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 
 function autoScroll(gallery) {
   const controls = gallery.previousElementSibling;
-  const toggle = controls.querySelector('button');
+  const toggle = controls.querySelector('.gallery-toggle');
+  const previous = controls.querySelector('.gallery-previous');
+  const next = controls.querySelector('.gallery-next');
+  const auto = gallery.hasAttribute('data-auto-scroll');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = false, visible = false, frame = 0, last = 0, position = 0, direction = 1;
 
@@ -117,8 +165,10 @@ function autoScroll(gallery) {
     last = 0;
     position = gallery.scrollLeft;
     const overflows = gallery.scrollWidth > gallery.clientWidth + 1;
-    controls.hidden = motion.matches || !overflows;
-    if (visible && overflows && !motion.matches && !paused && !document.hidden &&
+    controls.hidden = !overflows;
+    toggle.hidden = !auto || motion.matches;
+    syncNavigation();
+    if (auto && visible && overflows && !motion.matches && !paused && !document.hidden &&
         !gallery.matches(':hover, :focus-within')) frame = requestAnimationFrame(tick);
   }
 
@@ -128,6 +178,18 @@ function autoScroll(gallery) {
     syncGallery();
   }
 
+  function syncNavigation() {
+    previous.disabled = gallery.scrollLeft <= 1;
+    next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1;
+  }
+
+  for (const [button, step] of [[previous, -1], [next, 1]]) {
+    button.addEventListener('click', () => {
+      setPaused(true);
+      gallery.scrollBy({left: step * gallery.clientWidth * .8, behavior: motion.matches ? 'instant' : 'smooth'});
+    });
+  }
+  gallery.addEventListener('scroll', syncNavigation, {passive: true});
   toggle.addEventListener('click', () => setPaused(!paused));
   gallery.addEventListener('touchstart', () => setPaused(true), { passive: true });
   for (const event of ['mouseenter', 'mouseleave', 'focusin', 'focusout']) {
@@ -139,4 +201,4 @@ function autoScroll(gallery) {
   document.addEventListener('visibilitychange', syncGallery);
 }
 
-if ('IntersectionObserver' in window) document.querySelectorAll('[data-auto-scroll]').forEach(autoScroll);
+if ('IntersectionObserver' in window) document.querySelectorAll('[data-media-strip]').forEach(autoScroll);

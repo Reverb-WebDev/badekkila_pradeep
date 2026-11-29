@@ -15,7 +15,8 @@
 - [ ] Expand the gallery beyond the three sourced photos. The second supplied Drive folder requires access.
 - [ ] REVERB inc. copy beyond the supplied tagline.
 - [ ] About portrait, full biography, career timeline and languages spoken.
-- [ ] Booking email, WhatsApp number, confirmed social profile URLs and optional response time.
+- [x] Booking email and enquiry form.
+- [ ] Confirmed social profile URLs and optional response time.
 
 ## Launch
 
